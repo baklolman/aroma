@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aroma Coffee | Experience the Best Brew</title>
+    <meta name="description"
+        content="Aroma Coffee — Premium handcrafted coffee experiences. From bean to cup, perfection in every sip.">
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- Cursor Glow Effect -->
+    <div class="cursor-glow" id="cursor-glow"></div>
+
+    <header class="header" id="header">
+        <nav class="navbar">
+            <div class="logo">
+                <span class="logo-icon">☕</span> Aroma<span class="logo-dot">.</span>
+            </div>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="#home" class="nav-link active">Home</a></li>
+                <li><a href="#about" class="nav-link">About</a></li>
+                <li><a href="#menu" class="nav-link">Menu</a></li>
+                <li><a href="#quiz" class="nav-link">Quiz</a></li>
+                <li><a href="#testimonials" class="nav-link">Reviews</a></li>
+                <li><a href="#contact" class="nav-link">Contact</a></li>
+                <li><a href="subscription.html" class="nav-link" style="color:var(--gold)">☕ Subscribe</a></li>
+            </ul>
+            <div class="nav-actions">
+                <button class="cart-icon-btn" id="cart-icon-btn" aria-label="Shopping Cart">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="9" cy="21" r="1" />
+                        <circle cx="20" cy="21" r="1" />
+                        <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6" />
+                    </svg>
+                    <span class="cart-badge" id="cart-badge">0</span>
+                </button>
+                <div class="hamburger" id="hamburger">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Cart Slide-out Panel -->
+    <div class="cart-overlay" id="cart-overlay"></div>
+    <aside class="cart-panel" id="cart-panel">
+        <div class="cart-panel-header">
+            <h3>🛒 Your Cart</h3>
+            <button class="cart-close-btn" id="cart-close-btn">✕</button>
+        </div>
+        <div class="cart-items" id="cart-items">
+            <div class="cart-empty" id="cart-empty">
+                <span class="cart-empty-icon">☕</span>
+                <p>Your cart is empty</p>
+                <span class="cart-empty-hint">Add some delicious coffee!</span>
+            </div>
+        </div>
+        <div class="cart-footer" id="cart-footer">
+            <div class="cart-totals">
+                <div class="cart-total-row">
+                    <span>Subtotal</span>
+                    <span id="cart-subtotal">$0.00</span>
+                </div>
+                <div class="cart-total-row">
+                    <span>Tax (8%)</span>
+                    <span id="cart-tax">$0.00</span>
+                </div>
+                <div class="cart-total-row cart-total-final">
+                    <span>Total</span>
+                    <span id="cart-total">$0.00</span>
+                </div>
+            </div>
+            <a href="checkout.html" class="cart-checkout-btn" id="cart-checkout-btn">Proceed to Checkout →</a>
+        </div>
+    </aside>
+
+    <main>
+        <!-- Hero -->
+        <section id="home" class="hero">
+            <div class="hero-particles" id="hero-particles"></div>
+            <div class="hero-overlay"></div>
+            <div class="hero-content">
+                <p class="hero-tagline anim-reveal">EST. 2010</p>
+                <h1 class="hero-title">
+                    <span class="anim-reveal" style="--delay: 0.2s">Awaken</span>
+                    <span class="anim-reveal" style="--delay: 0.4s">Your</span>
+                    <span class="anim-reveal" style="--delay: 0.6s"><em>Senses</em></span>
+                </h1>
+                <p class="hero-description anim-reveal" style="--delay: 0.8s">Experience coffee like never before.
+                    Crafted with passion, brewed for perfection.</p>
+                <div class="hero-buttons anim-reveal" style="--delay: 1s">
+                    <a href="#menu" class="btn-primary">Explore Menu</a>
+                    <a href="#about" class="btn-outline">Our Story</a>
+                </div>
+            </div>
+            <div class="scroll-indicator anim-reveal" style="--delay: 1.4s">
+                <div class="scroll-mouse">
+                    <div class="scroll-wheel"></div>
+                </div>
+                <span>Scroll to explore</span>
+            </div>
+        </section>
+
+        <!-- Stats Bar -->
+        <section class="stats-bar">
+            <div class="container">
+                <div class="stats-grid">
+                    <div class="stat-item fade-in-up">
+                        <span class="stat-number" data-target="15">0</span><span class="stat-suffix">+</span>
+                        <p>Years Experience</p>
+                    </div>
+                    <div class="stat-item fade-in-up" style="--delay: 0.1s">
+                        <span class="stat-number" data-target="50">0</span><span class="stat-suffix">K+</span>
+                        <p>Cups Served</p>
+                    </div>
+                    <div class="stat-item fade-in-up" style="--delay: 0.2s">
+                        <span class="stat-number" data-target="12">0</span><span class="stat-suffix"></span>
+                        <p>Bean Origins</p>
+                    </div>
+                    <div class="stat-item fade-in-up" style="--delay: 0.3s">
+                        <span class="stat-number" data-target="4">0</span><span class="stat-suffix">.9★</span>
+                        <p>Customer Rating</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About -->
+        <section id="about" class="about section-padding">
+            <div class="container">
+                <div class="section-title fade-in-up">
+                    <span class="section-label">Who We Are</span>
+                    <h2>Our Story</h2>
+                    <p>From bean to cup, we ensure quality in every sip.</p>
+                </div>
+                <div class="about-content">
+                    <div class="about-text fade-in-left">
+                        <p>Founded in 2010, Aroma Coffee started with a simple mission: to serve the best coffee in
+                            town. We source our beans directly from sustainable farms across Colombia, Ethiopia, and
+                            Guatemala, roasting them in-house to bring out the unique flavors of each origin.</p>
+                        <p>Our baristas are artisans, dedicated to crafting the perfect cup for you, whether it's a
+                            classic espresso or a modern cold brew. Every cup tells a story of passion and precision.
+                        </p>
+                        <a href="#menu" class="btn-text">Discover our menu →</a>
+                    </div>
+                    <div class="about-image fade-in-right">
+                        <div class="about-image-card">
+                            <div class="image-placeholder">
+                                <span class="placeholder-icon">☕</span>
+                                <span>Crafted with Love</span>
+                            </div>
+                            <div class="about-image-badge">
+                                <span>Since</span>
+                                <strong>2010</strong>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Menu -->
+        <section id="menu" class="menu section-padding">
+            <div class="container">
+                <div class="section-title fade-in-up">
+                    <span class="section-label">Our Specialties</span>
+                    <h2>The Menu</h2>
+                    <p>Discover our wide range of handcrafted beverages.</p>
+                </div>
+                <div class="menu-filters fade-in-up" style="--delay:0.15s">
+                    <button class="filter-btn active" data-filter="all">All</button>
+                    <button class="filter-btn" data-filter="Hot">Hot</button>
+                    <button class="filter-btn" data-filter="Cold">Cold</button>
+                </div>
+                <div class="menu-grid" id="menu-container">
+                    <!-- Dynamic Menu Items Injected Here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Coffee Quiz -->
+        <section id="quiz" class="quiz section-padding">
+            <div class="container">
+                <div class="section-title fade-in-up">
+                    <span class="section-label">☕ Fun Quiz</span>
+                    <h2>Find Your Perfect Brew</h2>
+                    <p>Answer 4 quick questions and we'll match you with your ideal coffee.</p>
+                </div>
+
+                <div class="quiz-container fade-in-up" id="quiz-container" style="--delay: 0.2s">
+                    <!-- Progress Bar -->
+                    <div class="quiz-progress">
+                        <div class="quiz-progress-bar" id="quiz-progress-bar"></div>
+                        <div class="quiz-progress-steps">
+                            <span class="quiz-step active" data-step="1">1</span>
+                            <span class="quiz-step" data-step="2">2</span>
+                            <span class="quiz-step" data-step="3">3</span>
+                            <span class="quiz-step" data-step="4">4</span>
+                        </div>
+                    </div>
+
+                    <!-- Questions Area -->
+                    <div class="quiz-questions" id="quiz-questions">
+                        <!-- Question 1 -->
+                        <div class="quiz-question active" data-question="1">
+                            <h3 class="quiz-q-title">🌅 What's your morning vibe?</h3>
+                            <div class="quiz-options">
+                                <button class="quiz-option" data-value="bold" data-color="copper">
+                                    <span class="quiz-option-emoji">⚡</span>
+                                    <span class="quiz-option-text">Power Up!</span>
+                                    <span class="quiz-option-desc">I need maximum energy</span>
+                                </button>
+                                <button class="quiz-option" data-value="smooth" data-color="gold">
+                                    <span class="quiz-option-emoji">🧘</span>
+                                    <span class="quiz-option-text">Easy & Smooth</span>
+                                    <span class="quiz-option-desc">Calm start to my day</span>
+                                </button>
+                                <button class="quiz-option" data-value="sweet" data-color="rose">
+                                    <span class="quiz-option-emoji">🎨</span>
+                                    <span class="quiz-option-text">Sweet Treat</span>
+                                    <span class="quiz-option-desc">Make it delicious!</span>
+                                </button>
+                                <button class="quiz-option" data-value="chill" data-color="sapphire">
+                                    <span class="quiz-option-emoji">❄️</span>
+                                    <span class="quiz-option-text">Cold & Refreshing</span>
+                                    <span class="quiz-option-desc">Keep it icy cool</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Question 2 -->
+                        <div class="quiz-question" data-question="2">
+                            <h3 class="quiz-q-title">🍫 How do you like your flavor?</h3>
+                            <div class="quiz-options">
+                                <button class="quiz-option" data-value="pure" data-color="copper">
+                                    <span class="quiz-option-emoji">🫘</span>
+                                    <span class="quiz-option-text">Pure Coffee</span>
+                                    <span class="quiz-option-desc">No frills, just beans</span>
+                                </button>
+                                <button class="quiz-option" data-value="creamy" data-color="gold">
+                                    <span class="quiz-option-emoji">🥛</span>
+                                    <span class="quiz-option-text">Milky & Creamy</span>
+                                    <span class="quiz-option-desc">Smooth and velvety</span>
+                                </button>
+                                <button class="quiz-option" data-value="chocolate" data-color="rose">
+                                    <span class="quiz-option-emoji">🍫</span>
+                                    <span class="quiz-option-text">Chocolatey</span>
+                                    <span class="quiz-option-desc">Rich and indulgent</span>
+                                </button>
+                                <button class="quiz-option" data-value="fruity" data-color="sapphire">
+                                    <span class="quiz-option-emoji">🍊</span>
+                                    <span class="quiz-option-text">Fruity & Light</span>
+                                    <span class="quiz-option-desc">Bright and refreshing</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Question 3 -->
+                        <div class="quiz-question" data-question="3">
+                            <h3 class="quiz-q-title">💪 Pick your strength level</h3>
+                            <div class="quiz-options">
+                                <button class="quiz-option" data-value="strong" data-color="copper">
+                                    <span class="quiz-option-emoji">🔥</span>
+                                    <span class="quiz-option-text">Extra Strong</span>
+                                    <span class="quiz-option-desc">Double shot please!</span>
+                                </button>
+                                <button class="quiz-option" data-value="medium" data-color="gold">
+                                    <span class="quiz-option-emoji">☀️</span>
+                                    <span class="quiz-option-text">Just Right</span>
+                                    <span class="quiz-option-desc">Balanced and classic</span>
+                                </button>
+                                <button class="quiz-option" data-value="light" data-color="rose">
+                                    <span class="quiz-option-emoji">🌸</span>
+                                    <span class="quiz-option-text">Mild & Gentle</span>
+                                    <span class="quiz-option-desc">Easy on the caffeine</span>
+                                </button>
+                                <button class="quiz-option" data-value="none" data-color="sapphire">
+                                    <span class="quiz-option-emoji">🫧</span>
+                                    <span class="quiz-option-text">Surprise Me!</span>
+                                    <span class="quiz-option-desc">Dealer's choice</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Question 4 -->
+                        <div class="quiz-question" data-question="4">
+                            <h3 class="quiz-q-title">🌍 What's your coffee moment?</h3>
+                            <div class="quiz-options">
+                                <button class="quiz-option" data-value="work" data-color="copper">
+                                    <span class="quiz-option-emoji">💻</span>
+                                    <span class="quiz-option-text">Productive Work</span>
+                                    <span class="quiz-option-desc">Fuel for the grind</span>
+                                </button>
+                                <button class="quiz-option" data-value="relax" data-color="gold">
+                                    <span class="quiz-option-emoji">📖</span>
+                                    <span class="quiz-option-text">Cozy Relaxation</span>
+                                    <span class="quiz-option-desc">Me time with a book</span>
+                                </button>
+                                <button class="quiz-option" data-value="social" data-color="rose">
+                                    <span class="quiz-option-emoji">👫</span>
+                                    <span class="quiz-option-text">Friends & Fun</span>
+                                    <span class="quiz-option-desc">Catching up with people</span>
+                                </button>
+                                <button class="quiz-option" data-value="adventure" data-color="sapphire">
+                                    <span class="quiz-option-emoji">🏔️</span>
+                                    <span class="quiz-option-text">On The Go</span>
+                                    <span class="quiz-option-desc">Life's an adventure</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Result -->
+                    <div class="quiz-result" id="quiz-result">
+                        <div class="quiz-result-particles" id="quiz-result-particles"></div>
+                        <div class="quiz-result-badge" id="quiz-result-badge">☕</div>
+                        <h3 class="quiz-result-title" id="quiz-result-title">Your Perfect Coffee</h3>
+                        <p class="quiz-result-coffee" id="quiz-result-coffee">Espresso</p>
+                        <p class="quiz-result-desc" id="quiz-result-desc">Description here</p>
+                        <div class="quiz-result-traits" id="quiz-result-traits"></div>
+                        <button class="btn-primary quiz-restart" id="quiz-restart">Take Quiz Again ✨</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonials -->
+        <section id="testimonials" class="testimonials section-padding">
+            <div class="container">
+                <div class="section-title fade-in-up">
+                    <span class="section-label">What People Say</span>
+                    <h2>Testimonials</h2>
+                </div>
+                <div class="testimonials-grid">
+                    <div class="testimonial-card fade-in-up" style="--delay: 0s">
+                        <div class="testimonial-stars">★★★★★</div>
+                        <p>"The best coffee I've ever had. The atmosphere is incredible and the staff truly cares about
+                            quality."</p>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">S</div>
+                            <div>
+                                <strong>Sarah M.</strong>
+                                <span>Regular Customer</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial-card fade-in-up" style="--delay: 0.15s">
+                        <div class="testimonial-stars">★★★★★</div>
+                        <p>"Their cold brew is absolutely phenomenal. I drive 30 minutes just for a cup. Worth every
+                            mile!"</p>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">J</div>
+                            <div>
+                                <strong>James R.</strong>
+                                <span>Coffee Enthusiast</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial-card fade-in-up" style="--delay: 0.3s">
+                        <div class="testimonial-stars">★★★★★</div>
+                        <p>"A true gem in the city. The latte art alone is worth the visit. This place feels like home."
+                        </p>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">E</div>
+                            <div>
+                                <strong>Elena K.</strong>
+                                <span>Food Blogger</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact -->
+        <section id="contact" class="contact section-padding">
+            <div class="container">
+                <div class="section-title fade-in-up">
+                    <span class="section-label">Get in Touch</span>
+                    <h2>Visit Us</h2>
+                </div>
+                <div class="contact-grid fade-in-up" style="--delay: 0.1s">
+                    <div class="contact-card">
+                        <div class="contact-icon">📍</div>
+                        <h3>Location</h3>
+                        <p>123 Coffee Lane<br>Brew City, BC 90210</p>
+                    </div>
+                    <div class="contact-card">
+                        <div class="contact-icon">🕐</div>
+                        <h3>Hours</h3>
+                        <p>Mon — Fri: 7am – 9pm<br>Sat — Sun: 8am – 10pm</p>
+                    </div>
+                    <div class="contact-card">
+                        <div class="contact-icon">📞</div>
+                        <h3>Contact</h3>
+                        <p>hello@aromacoffee.com<br>(555) 123-4567</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Newsletter + Footer -->
+    <footer class="footer" id="footer">
+        <!-- Newsletter Band -->
+        <div class="footer-newsletter">
+            <div class="container">
+                <div class="newsletter-inner">
+                    <div class="newsletter-text">
+                        <span class="newsletter-icon">✉️</span>
+                        <div>
+                            <h3>Stay in the Loop</h3>
+                            <p>Get exclusive offers, new blend alerts & brewing tips straight to your inbox.</p>
+                        </div>
+                    </div>
+                    <form class="newsletter-form" id="newsletter-form">
+                        <div class="newsletter-input-wrap">
+                            <input type="email" id="newsletter-email" placeholder="your@email.com" required
+                                autocomplete="email" />
+                            <button type="submit" class="newsletter-btn" id="newsletter-btn">
+                                <span class="newsletter-btn-text">Subscribe</span>
+                                <span class="newsletter-btn-icon">→</span>
+                            </button>
+                        </div>
+                        <p class="newsletter-hint">No spam, ever. Unsubscribe anytime.</p>
+                        <p class="newsletter-success" id="newsletter-success">🎉 Welcome to the Aroma family!</p>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer Main -->
+        <div class="footer-main">
+            <div class="container">
+                <div class="footer-grid">
+                    <!-- Brand Column -->
+                    <div class="footer-col footer-brand">
+                        <div class="footer-logo">☕ Aroma<span>.</span></div>
+                        <p class="footer-tagline">From bean to cup, perfection in every sip. Crafted with ❤️ and
+                            freshly roasted beans since 2010.</p>
+                        <div class="footer-socials">
+                            <a href="#" class="social-link" aria-label="Instagram">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+                                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                                    <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+                                </svg>
+                            </a>
+                            <a href="#" class="social-link" aria-label="Twitter / X">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path
+                                        d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z" />
+                                </svg>
+                            </a>
+                            <a href="#" class="social-link" aria-label="Facebook">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
+                                </svg>
+                            </a>
+                            <a href="#" class="social-link" aria-label="YouTube">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path
+                                        d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19.1c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z" />
+                                    <polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02" />
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Quick Links -->
+                    <div class="footer-col">
+                        <h4 class="footer-col-title">Quick Links</h4>
+                        <ul class="footer-nav">
+                            <li><a href="#home">Home</a></li>
+                            <li><a href="#about">Our Story</a></li>
+                            <li><a href="#menu">Menu</a></li>
+                            <li><a href="#quiz">Coffee Quiz</a></li>
+                            <li><a href="#testimonials">Reviews</a></li>
+                            <li><a href="subscription.html">Subscribe ☕</a></li>
+                        </ul>
+                    </div>
+
+                    <!-- Contact -->
+                    <div class="footer-col">
+                        <h4 class="footer-col-title">Contact Us</h4>
+                        <ul class="footer-contact-list">
+                            <li>
+                                <span class="footer-contact-icon">📍</span>
+                                <span>123 Coffee Lane<br>Brew City, BC 90210</span>
+                            </li>
+                            <li>
+                                <span class="footer-contact-icon">📞</span>
+                                <span>(555) 123-4567</span>
+                            </li>
+                            <li>
+                                <span class="footer-contact-icon">✉️</span>
+                                <span>hello@aromacoffee.com</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Hours -->
+                    <div class="footer-col">
+                        <h4 class="footer-col-title">Opening Hours</h4>
+                        <ul class="footer-hours">
+                            <li><span>Mon — Fri</span><span>7 am – 9 pm</span></li>
+                            <li><span>Saturday</span><span>8 am – 10 pm</span></li>
+                            <li><span>Sunday</span><span>8 am – 10 pm</span></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer Bottom -->
+        <div class="footer-bottom">
+            <div class="container">
+                <div class="footer-bottom-inner">
+                    <p class="copyright">&copy; 2024 Aroma Coffee. All rights reserved.</p>
+                    <div class="footer-bottom-links">
+                        <a href="#">Privacy Policy</a>
+                        <a href="#">Terms of Service</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

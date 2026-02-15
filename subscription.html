@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coffee Subscription — Never Run Out | Aroma Coffee</title>
+    <meta name="description"
+        content="Subscribe to Aroma Coffee and never run out. Save 15%, free shipping, flexible delivery, pause anytime.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* ==================== SUBSCRIPTION PAGE ==================== */
+        .sub-page {
+            min-height: 100vh;
+            padding: 120px 0 5rem;
+            background:
+                radial-gradient(ellipse at 10% 20%, rgba(201, 169, 110, 0.05) 0%, transparent 50%),
+                radial-gradient(ellipse at 90% 80%, rgba(184, 115, 51, 0.04) 0%, transparent 50%),
+                radial-gradient(ellipse at 50% 50%, rgba(107, 140, 174, 0.03) 0%, transparent 40%),
+                var(--bg-dark);
+        }
+
+        /* Hero */
+        .sub-hero {
+            text-align: center;
+            max-width: 750px;
+            margin: 0 auto 4rem;
+            padding: 0 1.5rem;
+        }
+
+        .sub-hero-badge {
+            display: inline-block;
+            padding: 0.4rem 1.2rem;
+            background: linear-gradient(135deg, rgba(201, 169, 110, 0.12), rgba(184, 115, 51, 0.08));
+            border: 1px solid rgba(201, 169, 110, 0.2);
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--gold);
+            margin-bottom: 1.5rem;
+            animation: taglinePulse 3s ease-in-out infinite;
+        }
+
+        .sub-hero h1 {
+            font-family: var(--font-heading);
+            font-size: clamp(2.5rem, 6vw, 4rem);
+            color: var(--cream);
+            line-height: 1.15;
+            margin-bottom: 1.2rem;
+        }
+
+        .sub-hero h1 em {
+            font-style: italic;
+            background: linear-gradient(135deg, var(--gold-light), var(--gold), var(--copper), var(--amber));
+            background-size: 300% 100%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: goldShimmer 6s ease-in-out infinite;
+        }
+
+        .sub-hero p {
+            color: var(--text-secondary);
+            font-size: 1.15rem;
+            line-height: 1.7;
+        }
+
+        /* Perks Grid */
+        .sub-perks {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+            max-width: 900px;
+            margin: 0 auto 4rem;
+            padding: 0 1.5rem;
+        }
+
+        .sub-perk {
+            text-align: center;
+            padding: 2rem 1rem;
+            background: var(--bg-card);
+            border-radius: 16px;
+            border: 1px solid var(--border);
+            transition: all 0.4s var(--ease-out);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .sub-perk::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            border-radius: 0 0 16px 16px;
+            transition: opacity 0.4s;
+            opacity: 0;
+        }
+
+        .sub-perk:nth-child(1)::after {
+            background: linear-gradient(90deg, var(--gold), var(--amber));
+        }
+
+        .sub-perk:nth-child(2)::after {
+            background: linear-gradient(90deg, var(--copper), var(--rose));
+        }
+
+        .sub-perk:nth-child(3)::after {
+            background: linear-gradient(90deg, var(--sapphire), var(--emerald));
+        }
+
+        .sub-perk:nth-child(4)::after {
+            background: linear-gradient(90deg, var(--rose), var(--gold));
+        }
+
+        .sub-perk:hover {
+            transform: translateY(-6px);
+            border-color: rgba(201, 169, 110, 0.2);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .sub-perk:hover::after {
+            opacity: 1;
+        }
+
+        .sub-perk-icon {
+            font-size: 2.2rem;
+            display: block;
+            margin-bottom: 0.8rem;
+        }
+
+        .sub-perk h3 {
+            font-family: var(--font-heading);
+            color: var(--cream);
+            font-size: 1rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .sub-perk p {
+            color: var(--text-muted);
+            font-size: 0.8rem;
+            line-height: 1.5;
+        }
+
+        /* Plans */
+        .sub-plans-title {
+            text-align: center;
+            margin-bottom: 2.5rem;
+        }
+
+        .sub-plans-title h2 {
+            font-family: var(--font-heading);
+            font-size: clamp(1.6rem, 4vw, 2.2rem);
+            color: var(--cream);
+            margin-bottom: 0.5rem;
+        }
+
+        .sub-plans-title p {
+            color: var(--text-secondary);
+        }
+
+        .sub-plans {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            max-width: 1050px;
+            margin: 0 auto 4rem;
+            padding: 0 1.5rem;
+        }
+
+        .sub-plan {
+            background: var(--bg-card);
+            border-radius: 20px;
+            border: 1px solid var(--border);
+            padding: 2.5rem 2rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.5s var(--ease-out);
+        }
+
+        .sub-plan::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+        }
+
+        .sub-plan:nth-child(1)::before {
+            background: linear-gradient(90deg, var(--gold-dark), var(--gold-light));
+        }
+
+        .sub-plan:nth-child(2)::before {
+            background: linear-gradient(90deg, var(--copper), var(--gold), var(--amber));
+        }
+
+        .sub-plan:nth-child(3)::before {
+            background: linear-gradient(90deg, var(--rose), var(--sapphire));
+        }
+
+        .sub-plan:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+        }
+
+        .sub-plan.featured {
+            border-color: rgba(201, 169, 110, 0.3);
+            box-shadow: 0 8px 30px rgba(201, 169, 110, 0.08);
+            transform: scale(1.04);
+        }
+
+        .sub-plan.featured:hover {
+            transform: scale(1.04) translateY(-8px);
+        }
+
+        .sub-plan-badge {
+            position: absolute;
+            top: 18px;
+            right: -30px;
+            background: linear-gradient(135deg, var(--gold), var(--amber));
+            color: var(--bg-dark);
+            font-size: 0.65rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            padding: 0.3rem 2.5rem;
+            transform: rotate(45deg);
+        }
+
+        .sub-plan-icon {
+            font-size: 2.5rem;
+            display: block;
+            margin-bottom: 1rem;
+        }
+
+        .sub-plan h3 {
+            font-family: var(--font-heading);
+            color: var(--cream);
+            font-size: 1.4rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .sub-plan-desc {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.5;
+        }
+
+        .sub-plan-price {
+            margin-bottom: 1.5rem;
+        }
+
+        .sub-plan-price .amount {
+            font-family: var(--font-heading);
+            font-size: 2.8rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--gold-light), var(--gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .sub-plan-price .period {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        .sub-plan-price .original {
+            color: var(--text-muted);
+            text-decoration: line-through;
+            font-size: 0.9rem;
+            margin-right: 0.3rem;
+        }
+
+        .sub-plan-features {
+            list-style: none;
+            text-align: left;
+            margin-bottom: 2rem;
+        }
+
+        .sub-plan-features li {
+            padding: 0.5rem 0;
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        .sub-plan-features li::before {
+            content: '✓';
+            color: var(--emerald);
+            font-weight: 700;
+            font-size: 0.8rem;
+            flex-shrink: 0;
+        }
+
+        .sub-plan-btn {
+            display: block;
+            width: 100%;
+            padding: 0.9rem;
+            border-radius: 12px;
+            border: 1px solid var(--gold-dark);
+            background: transparent;
+            color: var(--gold);
+            font-family: var(--font-body);
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.4s var(--ease-out);
+            text-decoration: none;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .sub-plan-btn::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, var(--gold), var(--copper), var(--amber));
+            opacity: 0;
+            transition: opacity 0.4s;
+            z-index: -1;
+            border-radius: 12px;
+        }
+
+        .sub-plan-btn:hover {
+            color: var(--bg-dark);
+            border-color: var(--gold);
+            box-shadow: 0 6px 25px rgba(201, 169, 110, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .sub-plan-btn:hover::before {
+            opacity: 1;
+        }
+
+        .sub-plan.featured .sub-plan-btn {
+            background: linear-gradient(135deg, var(--gold), var(--copper));
+            color: var(--bg-dark);
+            border-color: transparent;
+        }
+
+        .sub-plan.featured .sub-plan-btn:hover {
+            box-shadow: 0 8px 30px rgba(201, 169, 110, 0.35);
+        }
+
+        /* How it Works */
+        .sub-how {
+            max-width: 900px;
+            margin: 0 auto 4rem;
+            padding: 0 1.5rem;
+        }
+
+        .sub-how-title {
+            text-align: center;
+            margin-bottom: 2.5rem;
+        }
+
+        .sub-how-title h2 {
+            font-family: var(--font-heading);
+            font-size: clamp(1.6rem, 4vw, 2.2rem);
+            color: var(--cream);
+        }
+
+        .sub-how-steps {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            position: relative;
+        }
+
+        .sub-how-steps::before {
+            content: '';
+            position: absolute;
+            top: 35px;
+            left: 15%;
+            width: 70%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--gold-dark), var(--gold), var(--gold-dark), transparent);
+            z-index: 0;
+        }
+
+        .sub-step {
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .sub-step-num {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--bg-card);
+            border: 2px solid var(--gold-dark);
+            color: var(--gold);
+            font-family: var(--font-heading);
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .sub-step h3 {
+            font-family: var(--font-heading);
+            color: var(--cream);
+            font-size: 1.05rem;
+            margin-bottom: 0.4rem;
+        }
+
+        .sub-step p {
+            color: var(--text-muted);
+            font-size: 0.82rem;
+            line-height: 1.5;
+        }
+
+        /* FAQ */
+        .sub-faq {
+            max-width: 700px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        .sub-faq-title {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .sub-faq-title h2 {
+            font-family: var(--font-heading);
+            font-size: clamp(1.6rem, 4vw, 2.2rem);
+            color: var(--cream);
+        }
+
+        .faq-item {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            margin-bottom: 0.8rem;
+            overflow: hidden;
+        }
+
+        .faq-question {
+            width: 100%;
+            padding: 1.2rem 1.5rem;
+            background: none;
+            border: none;
+            color: var(--cream);
+            font-family: var(--font-body);
+            font-size: 0.95rem;
+            font-weight: 500;
+            text-align: left;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: var(--transition);
+        }
+
+        .faq-question:hover {
+            color: var(--gold);
+        }
+
+        .faq-arrow {
+            font-size: 0.8rem;
+            transition: transform 0.3s;
+            color: var(--gold);
+        }
+
+        .faq-item.open .faq-arrow {
+            transform: rotate(180deg);
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s var(--ease-out), padding 0.4s;
+            padding: 0 1.5rem;
+        }
+
+        .faq-item.open .faq-answer {
+            max-height: 200px;
+            padding: 0 1.5rem 1.2rem;
+        }
+
+        .faq-answer p {
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+            line-height: 1.7;
+        }
+
+        /* Back link */
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.9rem;
+            margin-bottom: 2rem;
+            transition: var(--transition);
+            padding: 0 1.5rem;
+        }
+
+        .back-link:hover {
+            color: var(--gold);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .sub-perks {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .sub-plans {
+                grid-template-columns: 1fr;
+                max-width: 400px;
+            }
+
+            .sub-plan.featured {
+                transform: none;
+            }
+
+            .sub-plan.featured:hover {
+                transform: translateY(-8px);
+            }
+
+            .sub-how-steps {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+
+            .sub-how-steps::before {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header class="header scrolled" id="header">
+        <nav class="navbar">
+            <a href="index.html" class="logo" style="text-decoration:none; color: var(--cream);">
+                <span class="logo-icon">☕</span> Aroma<span class="logo-dot">.</span>
+            </a>
+            <div class="nav-actions">
+                <a href="index.html" class="back-link" style="margin:0">← Back to Home</a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="sub-page">
+
+        <!-- Hero -->
+        <section class="sub-hero">
+            <span class="sub-hero-badge">☕ Save 15% Every Month</span>
+            <h1>Never Run Out of <em>Coffee</em></h1>
+            <p>Subscribe and get freshly roasted beans delivered to your door. Flexible plans, free shipping, and you
+                can pause or cancel anytime. Your perfect cup, on repeat.</p>
+        </section>
+
+        <!-- Perks -->
+        <section class="sub-perks">
+            <div class="sub-perk">
+                <span class="sub-perk-icon">💰</span>
+                <h3>Save 15%</h3>
+                <p>Every order, every month. Better coffee, smaller bill.</p>
+            </div>
+            <div class="sub-perk">
+                <span class="sub-perk-icon">🚚</span>
+                <h3>Free Shipping</h3>
+                <p>Always free delivery, straight to your door.</p>
+            </div>
+            <div class="sub-perk">
+                <span class="sub-perk-icon">📦</span>
+                <h3>Flexible Delivery</h3>
+                <p>Weekly, bi-weekly, or monthly — you decide.</p>
+            </div>
+            <div class="sub-perk">
+                <span class="sub-perk-icon">⏸️</span>
+                <h3>Pause Anytime</h3>
+                <p>Going on vacation? Pause or cancel in one click.</p>
+            </div>
+        </section>
+
+        <!-- Plans -->
+        <div class="sub-plans-title">
+            <h2>Choose Your Plan</h2>
+            <p>Start with any plan and switch anytime</p>
+        </div>
+
+        <section class="sub-plans">
+            <!-- Starter -->
+            <div class="sub-plan">
+                <span class="sub-plan-icon">☕</span>
+                <h3>Starter</h3>
+                <p class="sub-plan-desc">Perfect for the casual coffee drinker. One bag per delivery.</p>
+                <div class="sub-plan-price">
+                    <span class="original">$18</span>
+                    <span class="amount">$15</span>
+                    <span class="period">/month</span>
+                </div>
+                <ul class="sub-plan-features">
+                    <li>1 bag (250g) per delivery</li>
+                    <li>Choose your roast</li>
+                    <li>Free shipping</li>
+                    <li>Pause or cancel anytime</li>
+                </ul>
+                <button class="sub-plan-btn" onclick="handleSubscribe('Starter')">Start Subscription</button>
+            </div>
+
+            <!-- Connoisseur (featured) -->
+            <div class="sub-plan featured">
+                <span class="sub-plan-badge">Most Popular</span>
+                <span class="sub-plan-icon">🏆</span>
+                <h3>Connoisseur</h3>
+                <p class="sub-plan-desc">For the daily enthusiast. Two bags and exclusive blends.</p>
+                <div class="sub-plan-price">
+                    <span class="original">$34</span>
+                    <span class="amount">$29</span>
+                    <span class="period">/month</span>
+                </div>
+                <ul class="sub-plan-features">
+                    <li>2 bags (250g each) per delivery</li>
+                    <li>Exclusive seasonal blends</li>
+                    <li>Priority free shipping</li>
+                    <li>Tasting notes card included</li>
+                    <li>Pause or cancel anytime</li>
+                </ul>
+                <button class="sub-plan-btn" onclick="handleSubscribe('Connoisseur')">Start Subscription</button>
+            </div>
+
+            <!-- Aficionado -->
+            <div class="sub-plan">
+                <span class="sub-plan-icon">👑</span>
+                <h3>Aficionado</h3>
+                <p class="sub-plan-desc">The ultimate coffee experience. Premium, rare, and curated.</p>
+                <div class="sub-plan-price">
+                    <span class="original">$55</span>
+                    <span class="amount">$45</span>
+                    <span class="period">/month</span>
+                </div>
+                <ul class="sub-plan-features">
+                    <li>3 bags (250g each) per delivery</li>
+                    <li>Rare single-origin beans</li>
+                    <li>Express free shipping</li>
+                    <li>Brewing guide & tasting journal</li>
+                    <li>Free mug with first order</li>
+                    <li>Pause or cancel anytime</li>
+                </ul>
+                <button class="sub-plan-btn" onclick="handleSubscribe('Aficionado')">Start Subscription</button>
+            </div>
+        </section>
+
+        <!-- How It Works -->
+        <section class="sub-how">
+            <div class="sub-how-title">
+                <h2>How It Works</h2>
+            </div>
+            <div class="sub-how-steps">
+                <div class="sub-step">
+                    <span class="sub-step-num">1</span>
+                    <h3>Pick Your Plan</h3>
+                    <p>Choose the subscription that fits your coffee habit.</p>
+                </div>
+                <div class="sub-step">
+                    <span class="sub-step-num">2</span>
+                    <h3>We Roast & Ship</h3>
+                    <p>Freshly roasted beans packed and shipped to you free.</p>
+                </div>
+                <div class="sub-step">
+                    <span class="sub-step-num">3</span>
+                    <h3>Enjoy & Repeat</h3>
+                    <p>Brew perfection at home. Adjust or pause anytime.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ -->
+        <section class="sub-faq">
+            <div class="sub-faq-title">
+                <h2>Questions? We've Got Answers</h2>
+            </div>
+
+            <div class="faq-item">
+                <button class="faq-question">
+                    Can I change my coffee selection each month?
+                    <span class="faq-arrow">▼</span>
+                </button>
+                <div class="faq-answer">
+                    <p>Absolutely! You can switch roasts, blends, or origins before each delivery through your account
+                        dashboard.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <button class="faq-question">
+                    How does pausing work?
+                    <span class="faq-arrow">▼</span>
+                </button>
+                <div class="faq-answer">
+                    <p>Click "Pause" in your account anytime. You won't be charged while paused, and you can resume
+                        whenever you're ready.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <button class="faq-question">
+                    When will my coffee arrive?
+                    <span class="faq-arrow">▼</span>
+                </button>
+                <div class="faq-answer">
+                    <p>Orders are roasted within 48 hours and typically arrive in 3-5 business days. Aficionado
+                        subscribers get express 1-2 day shipping.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <button class="faq-question">
+                    Is there a commitment or contract?
+                    <span class="faq-arrow">▼</span>
+                </button>
+                <div class="faq-answer">
+                    <p>No contracts, no commitments. You can cancel anytime with one click. We believe our coffee speaks
+                        for itself.</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Success Modal -->
+    <div class="success-overlay" id="success-overlay">
+        <div class="success-modal">
+            <span class="success-icon">🎉</span>
+            <h2>You're Subscribed!</h2>
+            <p id="success-msg">Your first delivery is on its way. Welcome to the Aroma family!</p>
+            <a href="index.html">Back to Home</a>
+        </div>
+    </div>
+
+    <script>
+        // FAQ accordion
+        document.querySelectorAll('.faq-question').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const item = btn.closest('.faq-item');
+                const wasOpen = item.classList.contains('open');
+                document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+                if (!wasOpen) item.classList.add('open');
+            });
+        });
+
+        // Subscribe handler
+        function handleSubscribe(plan) {
+            document.getElementById('success-msg').textContent =
+                `You've subscribed to the ${plan} plan! Your first delivery is on its way. Welcome to the Aroma family!`;
+            document.getElementById('success-overlay').classList.add('active');
+            document.getElementById('success-overlay').style.display = 'flex';
+        }
+
+        // Success modal styles
+        const style = document.createElement('style');
+        style.textContent = `
+            .success-overlay {
+                position: fixed; inset: 0;
+                background: rgba(0,0,0,0.7);
+                backdrop-filter: blur(8px);
+                z-index: 10001;
+                display: none;
+                align-items: center;
+                justify-content: center;
+            }
+            .success-overlay.active { display: flex; }
+            .success-modal {
+                background: var(--bg-card);
+                border: 1px solid var(--border);
+                border-radius: 24px;
+                padding: 3rem;
+                text-align: center;
+                max-width: 420px;
+                animation: quizResultReveal 0.6s var(--ease-out);
+            }
+            .success-icon { font-size: 4rem; display: block; margin-bottom: 1rem; }
+            .success-modal h2 {
+                font-family: var(--font-heading);
+                color: var(--cream);
+                font-size: 1.8rem;
+                margin-bottom: 0.8rem;
+            }
+            .success-modal p {
+                color: var(--text-secondary);
+                margin-bottom: 2rem;
+                line-height: 1.6;
+            }
+            .success-modal a {
+                display: inline-block;
+                padding: 0.8rem 2rem;
+                background: linear-gradient(135deg, var(--gold), var(--copper));
+                color: var(--bg-dark);
+                text-decoration: none;
+                border-radius: 50px;
+                font-weight: 600;
+                transition: var(--transition);
+            }
+            .success-modal a:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 8px 25px rgba(201, 169, 110, 0.25);
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+
+</html>

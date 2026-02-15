@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout — Aroma Coffee</title>
+    <meta name="description" content="Complete your Aroma Coffee order.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Checkout-specific styles */
+        .checkout-page {
+            min-height: 100vh;
+            padding: 100px 0 4rem;
+            background:
+                radial-gradient(ellipse at 20% 30%, rgba(184, 115, 51, 0.04) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 70%, rgba(107, 140, 174, 0.03) 0%, transparent 50%),
+                var(--bg-dark);
+        }
+
+        .checkout-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .checkout-header h1 {
+            font-family: var(--font-heading);
+            font-size: clamp(2rem, 5vw, 3rem);
+            color: var(--cream);
+            margin-bottom: 0.5rem;
+        }
+
+        .checkout-header p {
+            color: var(--text-secondary);
+        }
+
+        .checkout-layout {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 2.5rem;
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        /* Order Summary */
+        .checkout-summary {
+            background: var(--bg-card);
+            border-radius: 20px;
+            border: 1px solid var(--border);
+            padding: 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .checkout-summary::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, var(--copper), var(--gold), var(--amber), var(--gold), var(--copper));
+            background-size: 300% 100%;
+            animation: borderSweepMulti 4s linear infinite;
+        }
+
+        .checkout-summary h2 {
+            font-family: var(--font-heading);
+            font-size: 1.4rem;
+            color: var(--cream);
+            margin-bottom: 1.5rem;
+        }
+
+        .checkout-item {
+            display: flex;
+            gap: 1rem;
+            padding: 1rem;
+            background: var(--bg-dark);
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            margin-bottom: 0.8rem;
+            animation: cartItemSlide 0.3s var(--ease-out) backwards;
+        }
+
+        .checkout-item:nth-child(2) {
+            animation-delay: 0.1s;
+        }
+
+        .checkout-item:nth-child(3) {
+            animation-delay: 0.2s;
+        }
+
+        .checkout-item:nth-child(4) {
+            animation-delay: 0.3s;
+        }
+
+        .checkout-item img {
+            width: 60px;
+            height: 60px;
+            border-radius: 10px;
+            object-fit: cover;
+        }
+
+        .checkout-item-info {
+            flex: 1;
+        }
+
+        .checkout-item-name {
+            font-weight: 600;
+            color: var(--cream);
+            font-size: 0.95rem;
+        }
+
+        .checkout-item-meta {
+            color: var(--text-muted);
+            font-size: 0.8rem;
+            margin-top: 0.2rem;
+        }
+
+        .checkout-item-total {
+            color: var(--gold);
+            font-family: var(--font-heading);
+            font-weight: 600;
+            font-size: 0.95rem;
+            align-self: center;
+        }
+
+        .checkout-totals {
+            margin-top: 1.5rem;
+            border-top: 1px solid var(--border);
+            padding-top: 1rem;
+        }
+
+        .checkout-total-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.4rem 0;
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+
+        .checkout-total-final {
+            border-top: 1px solid var(--border);
+            margin-top: 0.5rem;
+            padding-top: 0.8rem;
+            font-weight: 700;
+            color: var(--cream);
+            font-size: 1.2rem;
+        }
+
+        .checkout-total-final span:last-child {
+            background: linear-gradient(135deg, var(--gold-light), var(--gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .checkout-empty {
+            text-align: center;
+            padding: 3rem 1rem;
+        }
+
+        .checkout-empty-icon {
+            font-size: 3rem;
+            display: block;
+            margin-bottom: 1rem;
+            opacity: 0.5;
+        }
+
+        .checkout-empty p {
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+        }
+
+        .checkout-empty a {
+            color: var(--gold);
+            text-decoration: underline;
+        }
+
+        /* Checkout Form */
+        .checkout-form-card {
+            background: var(--bg-card);
+            border-radius: 20px;
+            border: 1px solid var(--border);
+            padding: 2rem;
+            position: relative;
+            overflow: hidden;
+            height: fit-content;
+        }
+
+        .checkout-form-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, var(--sapphire), var(--gold), var(--rose), var(--gold), var(--sapphire));
+            background-size: 300% 100%;
+            animation: borderSweepMulti 5s linear infinite;
+        }
+
+        .checkout-form-card h2 {
+            font-family: var(--font-heading);
+            font-size: 1.4rem;
+            color: var(--cream);
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.2rem;
+        }
+
+        .form-group label {
+            display: block;
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+            margin-bottom: 0.4rem;
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 0.85rem 1rem;
+            background: var(--bg-dark);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            color: var(--cream);
+            font-family: var(--font-body);
+            font-size: 0.9rem;
+            transition: var(--transition);
+            outline: none;
+            box-sizing: border-box;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            border-color: var(--gold);
+            box-shadow: 0 0 15px rgba(201, 169, 110, 0.1);
+        }
+
+        .form-group input::placeholder {
+            color: var(--text-muted);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .form-section-title {
+            color: var(--gold);
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin: 1.5rem 0 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .checkout-submit {
+            display: block;
+            width: 100%;
+            padding: 1.1rem;
+            background: linear-gradient(135deg, var(--gold), var(--copper), var(--amber));
+            background-size: 200% 200%;
+            color: var(--bg-dark);
+            border: none;
+            border-radius: 12px;
+            font-family: var(--font-body);
+            font-size: 1rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: var(--transition);
+            margin-top: 1.5rem;
+            animation: btnColorCycle 4s ease-in-out infinite;
+        }
+
+        .checkout-submit:hover {
+            animation: none;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(201, 169, 110, 0.3);
+        }
+
+        .checkout-submit:active {
+            transform: scale(0.98);
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.9rem;
+            margin-bottom: 2rem;
+            transition: var(--transition);
+            padding: 0 1.5rem;
+        }
+
+        .back-link:hover {
+            color: var(--gold);
+        }
+
+        /* Success Modal */
+        .success-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(8px);
+            z-index: 10001;
+            display: none;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .success-overlay.active {
+            display: flex;
+        }
+
+        .success-modal {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            padding: 3rem;
+            text-align: center;
+            max-width: 420px;
+            animation: quizResultReveal 0.6s var(--ease-out);
+        }
+
+        .success-icon {
+            font-size: 4rem;
+            display: block;
+            margin-bottom: 1rem;
+        }
+
+        .success-modal h2 {
+            font-family: var(--font-heading);
+            color: var(--cream);
+            font-size: 1.8rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .success-modal p {
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+            line-height: 1.6;
+        }
+
+        .success-modal a {
+            display: inline-block;
+            padding: 0.8rem 2rem;
+            background: linear-gradient(135deg, var(--gold), var(--copper));
+            color: var(--bg-dark);
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .success-modal a:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(201, 169, 110, 0.25);
+        }
+
+        @media (max-width: 768px) {
+            .checkout-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header class="header scrolled" id="header">
+        <nav class="navbar">
+            <a href="index.html" class="logo" style="text-decoration:none; color: var(--cream);">
+                <span class="logo-icon">☕</span> Aroma<span class="logo-dot">.</span>
+            </a>
+            <div class="nav-actions">
+                <a href="index.html" class="back-link" style="margin:0">← Back to Menu</a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="checkout-page">
+        <div class="checkout-header">
+            <h1>Checkout</h1>
+            <p>Complete your order below</p>
+        </div>
+
+        <a href="index.html" class="back-link">← Continue Shopping</a>
+
+        <div class="checkout-layout">
+            <!-- Order Summary -->
+            <div class="checkout-summary" id="checkout-summary">
+                <h2>🧾 Order Summary</h2>
+                <div id="checkout-items"></div>
+                <div class="checkout-totals" id="checkout-totals"></div>
+            </div>
+
+            <!-- Checkout Form -->
+            <div class="checkout-form-card">
+                <h2>📦 Your Details</h2>
+                <form id="checkout-form">
+                    <div class="form-group">
+                        <label for="full-name">Full Name</label>
+                        <input type="text" id="full-name" placeholder="John Doe" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" placeholder="john@example.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Phone</label>
+                        <input type="tel" id="phone" placeholder="+1 (555) 000-0000">
+                    </div>
+
+                    <div class="form-section-title">Payment</div>
+                    <div class="form-group">
+                        <label for="card-number">Card Number</label>
+                        <input type="text" id="card-number" placeholder="1234 5678 9012 3456" maxlength="19" required>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="expiry">Expiry</label>
+                            <input type="text" id="expiry" placeholder="MM/YY" maxlength="5" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="cvv">CVV</label>
+                            <input type="text" id="cvv" placeholder="123" maxlength="4" required>
+                        </div>
+                    </div>
+
+                    <div class="form-section-title">Pickup</div>
+                    <div class="form-group">
+                        <label for="pickup-time">Pickup Time</label>
+                        <select id="pickup-time" required>
+                            <option value="">Select a time</option>
+                            <option value="15min">In 15 minutes</option>
+                            <option value="30min">In 30 minutes</option>
+                            <option value="1hr">In 1 hour</option>
+                            <option value="2hr">In 2 hours</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" class="checkout-submit" id="checkout-submit">Place Order ☕</button>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <!-- Success Modal -->
+    <div class="success-overlay" id="success-overlay">
+        <div class="success-modal">
+            <span class="success-icon">🎉</span>
+            <h2>Order Placed!</h2>
+            <p>Your coffee is being prepared with love. Thank you for choosing Aroma!</p>
+            <a href="index.html" id="success-done">Back to Home</a>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const cart = JSON.parse(localStorage.getItem('aromaCart') || '[]');
+            const itemsEl = document.getElementById('checkout-items');
+            const totalsEl = document.getElementById('checkout-totals');
+
+            if (cart.length === 0) {
+                itemsEl.innerHTML = `
+                    <div class="checkout-empty">
+                        <span class="checkout-empty-icon">🛒</span>
+                        <p>Your cart is empty</p>
+                        <a href="index.html">Go back and add some coffee</a>
+                    </div>
+                `;
+                totalsEl.style.display = 'none';
+                document.getElementById('checkout-submit').disabled = true;
+                document.getElementById('checkout-submit').style.opacity = '0.5';
+                document.getElementById('checkout-submit').style.cursor = 'not-allowed';
+                return;
+            }
+
+            // Render items
+            let html = '';
+            cart.forEach(item => {
+                const itemTotal = (parseFloat(item.price.replace('$', '')) * item.qty).toFixed(2);
+                html += `
+                    <div class="checkout-item">
+                        <img src="${item.image}" alt="${item.name}">
+                        <div class="checkout-item-info">
+                            <span class="checkout-item-name">${item.name}</span>
+                            <span class="checkout-item-meta">Qty: ${item.qty} × ${item.price}</span>
+                        </div>
+                        <span class="checkout-item-total">$${itemTotal}</span>
+                    </div>
+                `;
+            });
+            itemsEl.innerHTML = html;
+
+            // Totals
+            const subtotal = cart.reduce((sum, item) => sum + (parseFloat(item.price.replace('$', '')) * item.qty), 0);
+            const tax = subtotal * 0.08;
+            const total = subtotal + tax;
+
+            totalsEl.innerHTML = `
+                <div class="checkout-total-row">
+                    <span>Subtotal</span>
+                    <span>$${subtotal.toFixed(2)}</span>
+                </div>
+                <div class="checkout-total-row">
+                    <span>Tax (8%)</span>
+                    <span>$${tax.toFixed(2)}</span>
+                </div>
+                <div class="checkout-total-row checkout-total-final">
+                    <span>Total</span>
+                    <span>$${total.toFixed(2)}</span>
+                </div>
+            `;
+
+            // Card number formatting
+            document.getElementById('card-number').addEventListener('input', function (e) {
+                let val = this.value.replace(/\D/g, '');
+                val = val.replace(/(\d{4})(?=\d)/g, '$1 ');
+                this.value = val;
+            });
+
+            // Expiry formatting
+            document.getElementById('expiry').addEventListener('input', function (e) {
+                let val = this.value.replace(/\D/g, '');
+                if (val.length >= 2) val = val.slice(0, 2) + '/' + val.slice(2);
+                this.value = val;
+            });
+
+            // Form submit
+            document.getElementById('checkout-form').addEventListener('submit', (e) => {
+                e.preventDefault();
+                localStorage.removeItem('aromaCart');
+                document.getElementById('success-overlay').classList.add('active');
+            });
+
+            // Success done
+            document.getElementById('success-done').addEventListener('click', () => {
+                localStorage.removeItem('aromaCart');
+            });
+        });
+    </script>
+</body>
+
+</html>
